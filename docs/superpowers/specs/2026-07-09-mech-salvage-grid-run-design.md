@@ -96,7 +96,7 @@ Interaction model:
 6. Click target to resolve the skill.
 7. Enemy phase resolves automatically.
 
-Keyboard shortcuts are optional for MVP. Mouse-first play is enough.
+Keyboard shortcuts are excluded from the MVP. Mouse-first play is the supported control path for the first release.
 
 ## Architecture
 
@@ -136,7 +136,7 @@ Add focused unit tests for the rules layer:
 - Enemy AI chooses expected movement or attack.
 - Wave clear, run win, and run loss.
 
-Add a build check and, if practical, a browser smoke test after implementation to confirm the board renders and a basic turn can be played.
+Add a build check and a browser smoke test after implementation to confirm the board renders and a basic turn can be played.
 
 ## MVP Boundaries
 
@@ -157,3 +157,4 @@ Exclude for the first release:
 - Online features.
 - Large animation systems.
 - Mobile-specific touch redesign.
+

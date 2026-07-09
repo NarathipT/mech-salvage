@@ -16,3 +16,7 @@ npm.cmd test
 npm.cmd run build
 npm.cmd run smoke
 ```
+
+## How to Play
+
+Select a mech, click a highlighted cell to move, choose the mech skill, then click a highlighted target. Clear three waves to win. Scrap upgrades appear between waves.

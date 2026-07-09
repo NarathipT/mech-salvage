@@ -11,13 +11,13 @@ export function createInitialState(overrides: InitialOverrides = {}): GameState 
   const enemies = makeWaveEnemies(1);
 
   for (const [id, position] of Object.entries(overrides.unitPositions ?? {})) {
-    units[id as keyof typeof units].position = position;
+    if (position) units[id as keyof typeof units].position = position;
   }
   for (const [id, position] of Object.entries(overrides.enemyPositions ?? {})) {
-    enemies[id].position = position;
+    if (position) enemies[id as keyof typeof enemies].position = position;
   }
   for (const [id, hp] of Object.entries(overrides.enemyHp ?? {})) {
-    enemies[id].hp = hp;
+    if (hp !== undefined) enemies[id as keyof typeof enemies].hp = hp;
   }
 
   return {
@@ -64,3 +64,6 @@ function makeUnit(id: Unit['id'], name: string, hp: number, move: number, positi
 function makeEnemy(id: Enemy['id'], kind: Enemy['kind'], hp: number, move: number, damage: number, range: number, scrap: number, position: Enemy['position']): Enemy {
   return { id, kind, hp, maxHp: hp, move, damage, range, scrap, position };
 }
+
+
+

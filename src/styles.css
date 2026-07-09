@@ -1,7 +1,9 @@
 ﻿:root {
-  color: #f2f5f3;
-  background: #121512;
+  color: #edf3ee;
+  background: #10130f;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 * {
@@ -23,9 +25,336 @@ button {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: #121512;
+  background:
+    linear-gradient(135deg, rgba(244, 180, 41, 0.12), transparent 28%),
+    linear-gradient(315deg, rgba(38, 190, 190, 0.12), transparent 34%),
+    radial-gradient(circle at 50% 12%, rgba(213, 75, 55, 0.08), transparent 30%),
+    #10130f;
 }
 
 .game-layout {
   width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.board-wrap,
+.side-panel {
+  border: 1px solid #354036;
+  border-radius: 8px;
+  background: rgba(25, 31, 26, 0.94);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+}
+
+.board-wrap {
+  padding: 18px;
+}
+
+.board-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  margin-bottom: 12px;
+  color: #aab6aa;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.board-topline strong {
+  color: #f4b429;
+  font-size: 0.78rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(44px, 1fr));
+  gap: 7px;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 1px solid #364238;
+  border-radius: 7px;
+  color: #edf3ee;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 55%),
+    #202820;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.cell:hover {
+  transform: translateY(-1px);
+  border-color: #6f7d70;
+}
+
+.cell.move-target {
+  border-color: #26bebd;
+  background: rgba(38, 190, 190, 0.16);
+}
+
+.cell.skill-target {
+  border-color: #f4b429;
+  background: rgba(244, 180, 41, 0.18);
+}
+
+.cell.selected {
+  box-shadow: inset 0 0 0 2px #26bebd;
+}
+
+.cell.has-enemy {
+  border-color: rgba(213, 75, 55, 0.7);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 62%, 54px);
+  aspect-ratio: 1;
+  border-radius: 7px;
+  font-size: clamp(0.7rem, 1.6vw, 0.92rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.badge small {
+  margin-top: 3px;
+  font-size: 0.68em;
+  font-weight: 700;
+}
+
+.badge.unit {
+  border: 1px solid rgba(38, 190, 190, 0.72);
+  background: #143b3a;
+  color: #dffefd;
+}
+
+.badge.unit.bulwark {
+  border-color: rgba(244, 180, 41, 0.72);
+  background: #443816;
+  color: #fff1ba;
+}
+
+.badge.unit.tinker {
+  border-color: rgba(91, 206, 126, 0.72);
+  background: #173c24;
+  color: #dfffe8;
+}
+
+.badge.enemy {
+  border: 1px solid rgba(213, 75, 55, 0.74);
+  background: #431d19;
+  color: #ffd8d3;
+}
+
+.mine {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: #f4b429;
+  color: #15120a;
+  font-size: clamp(0.55rem, 1.1vw, 0.72rem);
+  font-weight: 900;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+}
+
+.run-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.panel-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #f4b429;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.run-header h1 {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  line-height: 1;
+}
+
+.icon-button,
+.primary,
+.unit-card,
+.upgrade-panel button,
+.result-panel button {
+  border: 1px solid #3d493f;
+  border-radius: 7px;
+  color: #edf3ee;
+  background: #202820;
+  cursor: pointer;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-row span {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #344037;
+  border-radius: 7px;
+  background: #151a16;
+  color: #aeb9af;
+  font-size: 0.84rem;
+}
+
+.stat-row strong {
+  display: block;
+  margin-top: 2px;
+  color: #edf3ee;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.unit-list,
+.skill-panel,
+.upgrade-panel,
+.result-panel,
+.log-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.unit-card,
+.upgrade-panel button,
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.unit-card.active {
+  border-color: #26bebd;
+  background: rgba(38, 190, 190, 0.14);
+}
+
+.unit-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.unit-card strong {
+  color: #f4b429;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.skill-panel,
+.upgrade-panel,
+.result-panel,
+.log-panel {
+  padding-top: 12px;
+  border-top: 1px solid #303a32;
+}
+
+.skill-panel h2,
+.upgrade-panel h2,
+.result-panel h2,
+.log-panel h2 {
+  font-size: 1rem;
+}
+
+.primary {
+  justify-content: center;
+  border-color: rgba(244, 180, 41, 0.76);
+  background: #d99e1a;
+  color: #161108;
+  font-weight: 900;
+}
+
+.primary.active {
+  box-shadow: 0 0 0 3px rgba(244, 180, 41, 0.25);
+}
+
+.upgrade-panel button {
+  justify-content: flex-start;
+}
+
+.log-panel p {
+  padding: 8px 0;
+  border-bottom: 1px solid #2d372f;
+  color: #b9c3ba;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    order: -1;
+  }
+
+  .board {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .board-wrap,
+  .side-panel {
+    padding: 12px;
+  }
+
+  .board {
+    grid-template-columns: repeat(7, minmax(34px, 1fr));
+  }
+
+  .stat-row {
+    grid-template-columns: 1fr;
+  }
 }
